@@ -168,39 +168,48 @@ export const CrossPlatformScene: React.FC = () => {
 
   return (
     <AbsoluteFill>
-      {/* Feature badge */}
+      {/* Centered content wrapper */}
       <div
         style={{
           position: "absolute",
-          top: 80,
+          top: "52%",
           left: "50%",
-          transform: `translateX(-50%) scale(${badgeScale})`,
+          transform: "translate(-50%, -50%)",
           display: "flex",
+          flexDirection: "column",
           alignItems: "center",
-          gap: 10,
-          padding: "10px 24px",
-          borderRadius: 100,
-          backgroundColor: `${LAVENDER}66`,
-          border: `1px solid ${LAVENDER}`,
+          gap: 28,
         }}
       >
-        <Img
-          src="https://api.iconify.design/lucide/monitor-smartphone.svg?color=%23034F46&width=20"
-          width={20}
-          height={20}
-        />
-        <FadeInChars
-          stagger={0.02}
-          duration={0.4}
-          startFrom={4}
-          style={{ fontSize: 16, fontWeight: 600, color: TEAL, letterSpacing: "0.05em" }}
+        {/* Feature badge */}
+        <div
+          style={{
+            transform: `scale(${badgeScale})`,
+            display: "flex",
+            alignItems: "center",
+            gap: 10,
+            padding: "10px 24px",
+            borderRadius: 100,
+            backgroundColor: `${LAVENDER}66`,
+            border: `1px solid ${LAVENDER}`,
+          }}
         >
-          CROSS-PLATFORM
-        </FadeInChars>
-      </div>
+          <Img
+            src="https://api.iconify.design/lucide/monitor-smartphone.svg?color=%23034F46&width=20"
+            width={20}
+            height={20}
+          />
+          <FadeInChars
+            stagger={0.02}
+            duration={0.4}
+            startFrom={4}
+            style={{ fontSize: 16, fontWeight: 600, color: TEAL, letterSpacing: "0.05em" }}
+          >
+            CROSS-PLATFORM
+          </FadeInChars>
+        </div>
 
-      {/* Main headline */}
-      <div style={{ position: "absolute", top: 148, left: "50%", transform: "translateX(-50%)" }}>
+        {/* Main headline */}
         <FadeInWords
           stagger={0.1}
           duration={0.6}
@@ -215,60 +224,55 @@ export const CrossPlatformScene: React.FC = () => {
         >
           Works everywhere you do
         </FadeInWords>
-      </div>
 
-      {/* Platform cards */}
-      <div
-        style={{
-          position: "absolute",
-          top: 320,
-          left: "50%",
-          transform: "translateX(-50%)",
-          display: "flex",
-          alignItems: "flex-start",
-          gap: 48,
-        }}
-      >
-        {platforms.map((platform, i) => (
-          <React.Fragment key={platform.label}>
-            <PlatformCard
-              icon={platform.icon}
-              label={platform.label}
-              delay={platform.delay}
-              index={i}
-            />
-            {i < platforms.length - 1 && (
-              <ConnectingLine fromIndex={i} progress={lineProgress(i)} />
-            )}
-          </React.Fragment>
-        ))}
-      </div>
-
-      {/* Bottom tagline */}
-      <div
-        style={{
-          position: "absolute",
-          bottom: 100,
-          left: "50%",
-          transform: `translateX(-50%) translateY(${taglineY}px)`,
-          opacity: taglineOpacity,
-          textAlign: "center",
-        }}
-      >
-        <FadeInWords
-          stagger={0.08}
-          duration={0.5}
-          startFrom={82}
+        {/* Platform cards */}
+        <div
           style={{
-            fontSize: 22,
-            fontWeight: 400,
-            color: `${TEAL}88`,
-            textWrap: "balance",
-            maxWidth: 500,
+            display: "flex",
+            alignItems: "flex-start",
+            gap: 48,
+            marginTop: 12,
           }}
         >
-          One voice, every platform — seamlessly connected
-        </FadeInWords>
+          {platforms.map((platform, i) => (
+            <React.Fragment key={platform.label}>
+              <PlatformCard
+                icon={platform.icon}
+                label={platform.label}
+                delay={platform.delay}
+                index={i}
+              />
+              {i < platforms.length - 1 && (
+                <ConnectingLine fromIndex={i} progress={lineProgress(i)} />
+              )}
+            </React.Fragment>
+          ))}
+        </div>
+
+        {/* Bottom tagline */}
+        <div
+          style={{
+            transform: `translateY(${taglineY}px)`,
+            opacity: taglineOpacity,
+            textAlign: "center",
+            marginTop: 12,
+          }}
+        >
+          <FadeInWords
+            stagger={0.08}
+            duration={0.5}
+            startFrom={82}
+            style={{
+              fontSize: 22,
+              fontWeight: 400,
+              color: `${TEAL}88`,
+              textWrap: "balance",
+              maxWidth: 500,
+            }}
+          >
+            One voice, every platform — seamlessly connected
+          </FadeInWords>
+        </div>
       </div>
     </AbsoluteFill>
   );

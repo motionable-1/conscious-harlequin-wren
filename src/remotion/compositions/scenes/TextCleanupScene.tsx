@@ -67,39 +67,49 @@ export const TextCleanupScene: React.FC = () => {
 
   return (
     <AbsoluteFill>
-      {/* Feature badge */}
+      {/* Centered content wrapper */}
       <div
         style={{
           position: "absolute",
-          top: 80,
+          top: "50%",
           left: "50%",
-          transform: `translateX(-50%) scale(${badgeScale})`,
+          transform: "translate(-50%, -50%)",
           display: "flex",
+          flexDirection: "column",
           alignItems: "center",
-          gap: 10,
-          padding: "10px 24px",
-          borderRadius: 100,
-          backgroundColor: `${LAVENDER}66`,
-          border: `1px solid ${LAVENDER}`,
+          gap: 20,
+          width: 850,
         }}
       >
-        <Img
-          src="https://api.iconify.design/lucide/sparkles.svg?color=%23034F46&width=20"
-          width={20}
-          height={20}
-        />
-        <FadeInChars
-          stagger={0.02}
-          duration={0.4}
-          startFrom={4}
-          style={{ fontSize: 16, fontWeight: 600, color: TEAL, letterSpacing: "0.05em" }}
+        {/* Feature badge */}
+        <div
+          style={{
+            transform: `scale(${badgeScale})`,
+            display: "flex",
+            alignItems: "center",
+            gap: 10,
+            padding: "10px 24px",
+            borderRadius: 100,
+            backgroundColor: `${LAVENDER}66`,
+            border: `1px solid ${LAVENDER}`,
+          }}
         >
-          INTELLIGENT CLEANUP
-        </FadeInChars>
-      </div>
+          <Img
+            src="https://api.iconify.design/lucide/sparkles.svg?color=%23034F46&width=20"
+            width={20}
+            height={20}
+          />
+          <FadeInChars
+            stagger={0.02}
+            duration={0.4}
+            startFrom={4}
+            style={{ fontSize: 16, fontWeight: 600, color: TEAL, letterSpacing: "0.05em" }}
+          >
+            INTELLIGENT CLEANUP
+          </FadeInChars>
+        </div>
 
-      {/* Main headline */}
-      <div style={{ position: "absolute", top: 148, left: "50%", transform: "translateX(-50%)" }}>
+        {/* Main headline */}
         <FadeInWords
           stagger={0.1}
           duration={0.6}
@@ -114,22 +124,17 @@ export const TextCleanupScene: React.FC = () => {
         >
           AI that polishes your words
         </FadeInWords>
-      </div>
 
-      {/* Before/After cards */}
-      <div
-        style={{
-          position: "absolute",
-          top: 270,
-          left: "50%",
-          transform: "translateX(-50%)",
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          gap: 24,
-          width: 780,
-        }}
-      >
+        {/* Before/After cards */}
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            gap: 20,
+            width: "100%",
+          }}
+        >
         {/* "Before" Card */}
         <div
           style={{
@@ -279,6 +284,7 @@ export const TextCleanupScene: React.FC = () => {
             {CLEAN_TEXT}
           </div>
         </div>
+      </div>
       </div>
     </AbsoluteFill>
   );
